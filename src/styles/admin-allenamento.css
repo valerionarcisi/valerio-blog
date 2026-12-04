@@ -164,3 +164,30 @@
   font-variant-numeric: tabular-nums;
 }
 .tp-splits li span { color: var(--foglio-ink-soft); }
+
+/* le colonne 1fr hanno min-width auto: senza minmax(0, …) una riga lunga allarga la settimana oltre lo schermo */
+.tp-weeks { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .tp-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tp-week,
+.tp-what { min-width: 0; }
+.tp-what span { overflow-wrap: anywhere; }
+.tp-table { overflow-x: auto; }
+
+@media (max-width: 600px) {
+  .tp-weeks { gap: 0.75rem; }
+  .tp-week { padding: 0.75rem 0.6rem 0.5rem; }
+  .tp-row,
+  .tp-day summary { grid-template-columns: 3.1rem minmax(0, 1fr); gap: 0.55rem; padding: 0.55rem 0.6rem; }
+  .tp-day summary { padding-right: 1.9rem; }
+  .tp-blocks { padding: 0.2rem 0.4rem 0.5rem; }
+  .tp-block { padding: 0.55rem 0.6rem; }
+  .tp-block dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tp-block dd { font-size: 0.9375rem; }
+  .tp-splits ul { grid-template-columns: repeat(auto-fill, minmax(4.8rem, 1fr)); }
+  .tp-splits li { padding: 0.3rem 0.4rem; font-size: 0.875rem; }
+  .tp-table th,
+  .tp-table td { padding: 0.5rem 0.3rem; font-size: 0.8125rem; }
+  .tp-table thead th { white-space: normal; }
+}
