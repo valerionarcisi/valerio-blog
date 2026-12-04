@@ -1,6 +1,6 @@
 # Piano di corsa (admin)
 
-`/admin/allenamento` — consultazione mobile first del piano di corsa (09/11/2026 → 06/12/2026).
+`/admin/allenamento` — consultazione mobile first del piano di corsa (09/11/2026 → 03/01/2027).
 
 - **Auth**: `Astro.locals.isAdmin` (cookie `vb_admin`, vedi `admin-auth-spec.md`), 401 altrimenti. `noindex, nofollow`; `/admin/` è già escluso dalla sitemap e da `robots.txt`.
 - **Dati**: `src/data/training-plan.json`. Giorno = `{date, kind: easy|quality|race|rest, text | summary + blocks}`. Blocco = `{kind, label, reps?, distance_m, distance_max_m?, pace?, note?}`; `pace` è `"4:45"`, `"4:45-4:50"` o `"fl"` (ritmo fondo lento, `easyPace`). Senza `pace` il blocco mostra solo la distanza (defaticamenti, lento, fartlek a sensazione).

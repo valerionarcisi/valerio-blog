@@ -46,7 +46,7 @@ const KIND_LABEL = { easy: "Lento", rep: "Ritmo", recovery: "Recupero", cool: "D
       <header class="tp-head">
         <h1>Piano di <em class="acc">corsa</em></h1>
         <p class="tp-meta">
-          {plan.athlete} · {formatDayMonth(plan.start)}/2026 → {formatDayMonth(plan.end)}/2026
+          {plan.athlete} · {formatDayMonth(plan.start)}/{plan.start.slice(0, 4)} → {formatDayMonth(plan.end)}/{plan.end.slice(0, 4)}
         </p>
         <p class="tp-note">F.L. = fondo lento, {easy}/km circa</p>
       </header>
