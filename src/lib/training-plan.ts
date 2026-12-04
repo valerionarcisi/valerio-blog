@@ -158,16 +158,18 @@ export function formatDayMonth(iso: string): string {
 }
 
 export interface WeekView {
-  number: number;
+  title: string;
   from: string;
   to: string;
   trainingDays: PlanDay[];
   restDays: string[];
 }
 
-export function buildWeeks(source: { weeks: { days: PlanDay[] }[] } = plan as never): WeekView[] {
-  return source.weeks.map((w, i) => ({
-    number: i + 1,
+/** Le settimane senza `title` sono numerate in ordine; quelle con `title` (giorni isolati) no */
+export function buildWeeks(source: { weeks: { title?: string; days: PlanDay[] }[] } = plan as never): WeekView[] {
+  let n = 0;
+  return source.weeks.map((w) => ({
+    title: w.title ?? `Settimana ${++n}`,
     from: w.days[0].date,
     to: w.days[w.days.length - 1].date,
     trainingDays: w.days.filter((d) => d.kind !== "rest"),

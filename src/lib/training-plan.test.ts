@@ -50,12 +50,12 @@ describe("training-plan", () => {
     expect(v.per100).toBe(`28"–29"`);
   });
 
-  it("piano: 8 settimane, riposi derivati dalle date, prossima seduta in pista", () => {
+  it("piano: domenica 06/12 + 4 settimane, riposi derivati dalle date, prossima seduta con tempi", () => {
     const weeks = buildWeeks();
-    expect(weeks).toHaveLength(8);
-    expect(weeks[0].restDays).toEqual(["mar", "gio", "sab"]);
-    expect(nextTimedSession(weeks, "2026-11-10")).toBe("2026-11-11");
-    expect(nextTimedSession(weeks, "2026-11-12")).toBe("2026-11-18");
+    expect(weeks.map((w) => w.title)).toEqual(["Questa domenica", "Settimana 1", "Settimana 2", "Settimana 3", "Settimana 4"]);
+    expect(weeks[0].restDays).toEqual([]);
+    expect(weeks[1].restDays).toEqual(["mar", "gio", "sab"]);
+    expect(nextTimedSession(weeks, "2026-12-04")).toBe("2026-12-06");
     expect(nextTimedSession(weeks, "2026-12-07")).toBe("2026-12-09");
     expect(nextTimedSession(weeks, "2027-01-04")).toBeNull();
   });
@@ -65,9 +65,8 @@ describe("training-plan", () => {
     const row = (pace: string) => rows.find((r) => r.pace === pace);
     expect(row(`4'20"`)?.times).toEqual([`26"`, `52"`, `1'18"`, `1'44"`, `2'10"`]);
     expect(row(`4'25"`)?.times.slice(1)).toEqual([`53"`, `1'19"`, `1'46"`, `2'12"`]);
-    expect(row(`4'35"`)?.times[4]).toBe(`2'17"`);
-    expect(row(`4'45"`)?.times[4]).toBe(`2'22"`);
-    expect(row(`4'50"`)?.times).toEqual([`29"`, `58"`, `1'27"`, `1'56"`, `2'25"`]);
+    expect(row(`4'10"`)?.times[4]).toBe(`2'05"`);
+    expect(row(`4'15"`)?.times).toEqual([`25"`, `51"`, `1'16"`, `1'42"`, `2'07"`]);
     expect(row(`5'15"`)).toBeUndefined();
   });
 

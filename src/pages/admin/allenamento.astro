@@ -52,11 +52,11 @@ const KIND_LABEL = { easy: "Lento", rep: "Ritmo", recovery: "Recupero", cool: "D
       </header>
 
       <div class="tp-weeks">
-        {weeks.map((week) => (
-          <section class="tp-week" aria-labelledby={`w${week.number}`}>
-            <h2 id={`w${week.number}`}>
-              Settimana {week.number}
-              <span>{formatDayMonth(week.from)} – {formatDayMonth(week.to)}</span>
+        {weeks.map((week, i) => (
+          <section class="tp-week" aria-labelledby={`w${i}`}>
+            <h2 id={`w${i}`}>
+              {week.title}
+              <span>{week.from === week.to ? formatDayMonth(week.from) : `${formatDayMonth(week.from)} – ${formatDayMonth(week.to)}`}</span>
             </h2>
             <ul class="tp-days">
               {week.trainingDays.map((day) => {
@@ -165,7 +165,7 @@ const KIND_LABEL = { easy: "Lento", rep: "Ritmo", recovery: "Recupero", cool: "D
                 );
               })}
             </ul>
-            <p class="tp-rest">Riposo: {week.restDays.join(", ")}</p>
+            {week.restDays.length > 0 && <p class="tp-rest">Riposo: {week.restDays.join(", ")}</p>}
           </section>
         ))}
       </div>
